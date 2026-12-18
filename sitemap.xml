@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
   <url>
     <loc>https://jttes-apps.github.io/</loc>
-    <lastmod>2026-12-17</lastmod>
+    <lastmod>2026-12-18</lastmod>
   </url>
   <url>
     <loc>https://jttes-apps.github.io/licencia-e/</loc>
@@ -11,5 +11,17 @@
   <url>
     <loc>https://jttes-apps.github.io/licencia-f/</loc>
     <lastmod>2026-12-17</lastmod>
+  </url>
+  <url>
+    <loc>https://jttes-apps.github.io/practical-shooting/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jttes-apps.github.io/practical-shooting/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jttes-apps.github.io/practical-shooting/en/"/>
+  </url>
+  <url>
+    <loc>https://jttes-apps.github.io/practical-shooting/en/</loc>
+    <lastmod>2026-12-18</lastmod>
+    <xhtml:link rel="alternate" hreflang="es" href="https://jttes-apps.github.io/practical-shooting/"/>
+    <xhtml:link rel="alternate" hreflang="en" href="https://jttes-apps.github.io/practical-shooting/en/"/>
   </url>
 </urlset>
