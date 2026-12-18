@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IPSC Rules Test App 2026 · Practical Shooting for Competitors and Range Officers</title>
+<meta name="description" content="Free app to study the IPSC practical shooting rules, 2026 edition: over 1,000 multiple-choice questions with explanations, competitor and Range Officer profiles, six disciplines and customisable mock exams. In English and Spanish, no sign-up.">
+<link rel="canonical" href="https://jttes-apps.github.io/practical-shooting/en/">
+<link rel="alternate" hreflang="es" href="https://jttes-apps.github.io/practical-shooting/">
+<link rel="alternate" hreflang="en" href="https://jttes-apps.github.io/practical-shooting/en/">
+<link rel="alternate" hreflang="x-default" href="https://jttes-apps.github.io/practical-shooting/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="IPSC Rules Test App 2026">
+<meta property="og:description" content="Free app to study the IPSC practical shooting rules, 2026 edition: over 1,000 multiple-choice questions with explanations, competitor and Range Officer profiles, six disciplines and customisable mock exams. In English and Spanish, no sign-up.">
+<meta property="og:url" content="https://jttes-apps.github.io/practical-shooting/en/">
+<meta property="og:image" content="https://jttes-apps.github.io/img/practical-shooting/en/06-mock-exam.webp">
+<link rel="icon" type="image/png" href="../../img/practical-shooting-tests.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "Practical Shooting Tests",
+  "alternateName": "IPSC Rules Test App 2026",
+  "operatingSystem": "Android",
+  "applicationCategory": "EducationalApplication",
+  "inLanguage": [
+    "es",
+    "en"
+  ],
+  "description": "Free app to study the IPSC practical shooting rules, 2026 edition: over 1,000 multiple-choice questions with explanations, competitor and Range Officer profiles, six disciplines and customisable mock exams. In English and Spanish, no sign-up.",
+  "url": "https://jttes-apps.github.io/practical-shooting/en/",
+  "image": "https://jttes-apps.github.io/img/practical-shooting-tests.png",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "JTTES Apps",
+    "url": "https://jttes-apps.github.io/"
+  }
+}
+</script>
+<style>
+  :root {
+    --bg: #F6F1E7;
+    --surface: #FFFFFF;
+    --ink: #1B2340;
+    --muted: #5B6178;
+    --line: #E4DCCB;
+    --accent: #B8902F;
+    --navy: #1B2A5C;
+    --green: #3E9A68;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #11182F;
+      --surface: #19223F;
+      --ink: #F3EDE0;
+      --muted: #A9AFC4;
+      --line: #2A3558;
+      --accent: #E2B95A;
+      --green: #6CC596;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 16px/1.65 Inter, system-ui, sans-serif;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+  a { color: var(--ink); }
+  .top { padding: 28px 20px 0; font-size: 14px; }
+  .top a { text-decoration: none; color: var(--muted); }
+  .top a:hover { color: var(--ink); }
+
+  .hero {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 28px;
+    align-items: center;
+    padding: 40px 20px 36px;
+  }
+  .hero img { width: 120px; height: 120px; border-radius: 26px; }
+  h1 {
+    font-family: Fraunces, Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(32px, 6vw, 50px);
+    line-height: 1.08;
+    margin: 0 0 12px;
+  }
+  .lead { color: var(--muted); font-size: 18px; margin: 0 0 20px; max-width: 36em; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; padding: 0; list-style: none; }
+  .chips li {
+    font-size: 13px; font-weight: 500;
+    padding: 4px 12px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--surface);
+  }
+  .btn {
+    display: inline-flex; align-items: center;
+    padding: 12px 20px; border-radius: 999px;
+    background: var(--navy); color: #F3EDE0;
+    text-decoration: none; font-weight: 500;
+  }
+  .btn:hover { opacity: .88; }
+  @media (prefers-color-scheme: dark) { .btn { background: var(--accent); color: #11182F; } }
+  @media (max-width: 560px) {
+    .hero { grid-template-columns: 1fr; gap: 20px; padding-top: 28px; }
+    .hero img { width: 96px; height: 96px; border-radius: 22px; }
+  }
+
+  .shots {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 20px;
+    padding: 4px 20px 20px;
+    margin: 0 auto;
+    max-width: 980px;
+    list-style: none;
+  }
+  .shots li { flex: 0 0 auto; scroll-snap-align: start; margin: 0; }
+  .shots img {
+    display: block;
+    width: 200px; height: 400px;
+    border-radius: 18px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .shots figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; text-align: center; }
+
+  section.block { padding: 40px 20px 0; }
+  h2 {
+    font-family: Fraunces, Georgia, serif;
+    font-weight: 600;
+    font-size: 26px;
+    line-height: 1.2;
+    margin: 0 0 16px;
+  }
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    padding: 0; margin: 0; list-style: none;
+  }
+  .features li {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px 18px;
+  }
+  .features strong { display: block; font-weight: 500; margin-bottom: 2px; }
+  .features span { color: var(--muted); font-size: 15px; }
+
+  .exam {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin: 0 0 16px;
+  }
+  .exam div {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+    text-align: center;
+  }
+  .exam b { display: block; font-family: Fraunces, Georgia, serif; font-size: 34px; line-height: 1.1; color: var(--accent); }
+  .exam span { font-size: 14px; color: var(--muted); }
+  .prose p { margin: 0 0 14px; max-width: 42em; }
+
+  details {
+    border-bottom: 1px solid var(--line);
+    padding: 14px 0;
+    max-width: 46em;
+  }
+  summary { cursor: pointer; font-weight: 500; }
+  details p { color: var(--muted); margin: 10px 0 0; }
+
+  .cta {
+    margin: 48px 20px 0;
+    padding: 28px;
+    border-radius: 20px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    display: flex; flex-wrap: wrap; gap: 16px 24px;
+    align-items: center; justify-content: space-between;
+  }
+  .cta p { margin: 0; font-family: Fraunces, Georgia, serif; font-size: 22px; font-weight: 600; }
+
+  .legal { padding: 40px 20px 0; color: var(--muted); font-size: 14px; }
+  .legal p { max-width: 50em; margin: 0 0 10px; }
+
+  footer {
+    border-top: 1px solid var(--line);
+    margin-top: 48px;
+    padding: 28px 0 48px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+  .soon {
+    display: inline-flex; align-items: center;
+    padding: 12px 20px; border-radius: 999px;
+    background: var(--accent); color: #11182F;
+    font-weight: 500;
+  }
+  .shots img { height: 444px; }
+  .lang { float: right; }
+  .lang a { color: var(--muted); text-decoration: none; }
+  .lang a:hover { color: var(--ink); }
+</style>
+</head>
+<body>
+  <nav class="wrap top"><a href="../../">← JTTES Apps</a><span class="lang"><a href="https://jttes-apps.github.io/practical-shooting/" hreflang="es" lang="es">Español</a></span></nav>
+
+  <header class="wrap hero">
+    <img src="../../img/practical-shooting-tests.png" alt="Practical Shooting Tests app icon" width="120" height="120">
+    <div>
+      <h1>IPSC Rules Test App 2026</h1>
+      <p class="lead">Study the <strong>IPSC practical shooting rules</strong>, 2026 edition, with <strong>Practical Shooting Tests</strong>, the free app with no sign-up for competitors who want to know the rules of their discipline and for those preparing to become <strong>Range Officers</strong>.</p>
+      <ul class="chips">
+        <li>Over 1,000 questions</li>
+        <li>Competitor and RO</li>
+        <li>6 disciplines</li>
+        <li>Free</li>
+        <li>English and Spanish</li>
+      </ul>
+      <span class="soon">Coming soon to Google Play</span>
+    </div>
+  </header>
+
+  <ul class="shots" aria-label="App screenshots">
+    <li><figure style="margin:0"><img src="../../img/practical-shooting/en/01-home.webp" alt="Practical Shooting Tests home screen" width="200" height="444" loading="lazy"><figcaption>Home</figcaption></figure></li>
+    <li><figure style="margin:0"><img src="../../img/practical-shooting/en/02-profile-disciplines.webp" alt="Choosing disciplines in the Range Officer profile" width="200" height="444" loading="lazy"><figcaption>Profile and disciplines</figcaption></figure></li>
+    <li><figure style="margin:0"><img src="../../img/practical-shooting/en/03-topics.webp" alt="IPSC rulebook topics by chapter" width="200" height="444" loading="lazy"><figcaption>Study by topic</figcaption></figure></li>
+    <li><figure style="margin:0"><img src="../../img/practical-shooting/en/04-question-image.webp" alt="Multiple-choice question about a Range Officer signal with illustration" width="200" height="444" loading="lazy"><figcaption>Questions with images</figcaption></figure></li>
+    <li><figure style="margin:0"><img src="../../img/practical-shooting/en/05-new-2026.webp" alt="Question about a 2026 IPSC rule change with its flag" width="200" height="444" loading="lazy"><figcaption>New in 2026</figcaption></figure></li>
+    <li><figure style="margin:0"><img src="../../img/practical-shooting/en/06-mock-exam.webp" alt="IPSC rules mock exam with timer" width="200" height="444" loading="lazy"><figcaption>Mock exam</figcaption></figure></li>
+    <li><figure style="margin:0"><img src="../../img/practical-shooting/en/07-result.webp" alt="Result of a passed mock exam with results by topic" width="200" height="444" loading="lazy"><figcaption>Result</figcaption></figure></li>
+    <li><figure style="margin:0"><img src="../../img/practical-shooting/en/08-settings.webp" alt="Mock exam settings: questions, time, pass mark and deductions" width="200" height="444" loading="lazy"><figcaption>Set up your exam</figcaption></figure></li>
+    <li><figure style="margin:0"><img src="../../img/practical-shooting/en/09-progress.webp" alt="Progress by topic and mock exam history" width="200" height="444" loading="lazy"><figcaption>Progress</figcaption></figure></li>
+  </ul>
+
+  <main>
+    <section class="wrap block">
+      <h2>What's inside</h2>
+      <ul class="features">
+        <li><strong>Over 1,000 multiple-choice questions</strong><span>Each with the rule it is based on and an explanation.</span></li>
+        <li><strong>Two profiles</strong><span>Competitor: your discipline, what you need to know to compete. Range Officer: the whole rulebook, appendices and interpretations, for one or several disciplines at once.</span></li>
+        <li><strong>Six disciplines</strong><span>Handgun, .22LR Handgun, Shotgun, Rifle, Mini Rifle and PCC.</span></li>
+        <li><strong>Study by topic</strong><span>Instant feedback: a question counts as mastered once you answer it correctly twice in a row.</span></li>
+        <li><strong>Random questions</strong><span>Mix questions from all topics to practise.</span></li>
+        <li><strong>Customisable mock exam</strong><span>Number of questions, time limit, pass mark and whether wrong answers deduct. At the end you get your score, your results by topic and a review of every answer.</span></li>
+        <li><strong>Review</strong><span>Your mistakes, the questions you have not yet mastered and the rule changes new in 2026, which are also flagged in the question itself.</span></li>
+        <li><strong>Original illustrations</strong><span>Range Officer signals, targets, doubtful hits, start positions and equipment.</span></li>
+        <li><strong>Progress by topic</strong><span>Questions seen and mastered, and mock exam history.</span></li>
+        <li><strong>English and Spanish</strong><span>Switch language at any time. The Spanish version uses the terminology of the RFEDETO (Spanish federation) translations.</span></li>
+      </ul>
+    </section>
+
+    <section class="wrap block prose">
+      <h2>For competitors and Range Officers</h2>
+      <div class="exam">
+        <div><b>1,000+</b><span>questions</span></div>
+        <div><b>2</b><span>profiles</span></div>
+        <div><b>6</b><span>disciplines</span></div>
+      </div>
+      <p>If you compete, the <strong>competitor</strong> profile focuses on the rules of your discipline: what you need to know to compete with no surprises. If you are preparing to become a <strong>Range Officer</strong>, you get the whole IPSC rulebook, with its appendices and interpretations, for one or several disciplines at once.</p>
+      <p>The questions are based on the official IPSC rules, January 2026 edition, available at <a href="https://www.ipsc.org/rules" rel="noopener">ipsc.org/rules</a>. If in doubt, the official rules always prevail.</p>
+    </section>
+
+    <section class="wrap block">
+      <h2>Frequently asked questions</h2>
+      <details>
+        <summary>When will it be available?</summary>
+        <p>Very soon, on Google Play for Android.</p>
+      </details>
+      <details>
+        <summary>Is the app free?</summary>
+        <p>Yes. All questions are available at no cost. The app is supported by ads.</p>
+      </details>
+      <details>
+        <summary>Do I need an account?</summary>
+        <p>No. There is no sign-up and no account. Your progress is stored only on your phone.</p>
+      </details>
+      <details>
+        <summary>Can I use it to prepare for the Range Officer exam?</summary>
+        <p>Yes. The Range Officer profile covers the whole rulebook, with appendices and interpretations, and you can study one or several disciplines at once.</p>
+      </details>
+      <details>
+        <summary>Which disciplines are included?</summary>
+        <p>Handgun, .22LR Handgun, Shotgun, Rifle, Mini Rifle and PCC.</p>
+      </details>
+      <details>
+        <summary>Is it available in Spanish?</summary>
+        <p>Yes. The app is in English and Spanish, and you can switch language at any time.</p>
+      </details>
+      <details>
+        <summary>Is it available for iPhone?</summary>
+        <p>For now it will be released for Android only, on Google Play.</p>
+      </details>
+    </section>
+
+    <section class="wrap legal">
+      <p><strong>Important notice.</strong> This app is independent and is not affiliated with, sponsored or endorsed by IPSC (International Practical Shooting Confederation), the Real Federación Española de Tiro Olímpico, any other sports federation or any official body. IPSC is a registered trademark of the International Practical Shooting Confederation and is mentioned only to identify the rules the questions refer to. All questions and explanations are our own original wording, based on the official IPSC rules (January 2026 edition), and are intended only to help you study.</p>
+      <p>The app is free thanks to Google AdMob ads. Where the law requires it, you will be asked for consent, and you can change your choice under “Privacy and ads” on the home screen. <a href="https://sites.google.com/view/practical-shooting-privacy#h.4vw9bt9klnz1">Privacy policy</a>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 <a href="../../">JTTES Apps</a></span>
+      <a href="mailto:jttes.apps@gmail.com">jttes.apps@gmail.com</a>
+    </div>
+  </footer>
+</body>
+</html>

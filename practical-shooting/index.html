@@ -1,0 +1,326 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>App Tiro Práctico IPSC · Test del reglamento 2026 para tiradores y árbitros</title>
+<meta name="description" content="App gratis para estudiar el reglamento IPSC de tiro práctico 2026: más de 1000 preguntas tipo test con su explicación, perfiles de tirador y árbitro, seis disciplinas y simulacros configurables. En español e inglés, sin registro.">
+<link rel="canonical" href="https://jttes-apps.github.io/practical-shooting/">
+<link rel="alternate" hreflang="es" href="https://jttes-apps.github.io/practical-shooting/">
+<link rel="alternate" hreflang="en" href="https://jttes-apps.github.io/practical-shooting/en/">
+<link rel="alternate" hreflang="x-default" href="https://jttes-apps.github.io/practical-shooting/">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_ES">
+<meta property="og:title" content="App Tiro Práctico IPSC: Test del reglamento 2026">
+<meta property="og:description" content="App gratis para estudiar el reglamento IPSC de tiro práctico 2026: más de 1000 preguntas tipo test con su explicación, perfiles de tirador y árbitro, seis disciplinas y simulacros configurables. En español e inglés, sin registro.">
+<meta property="og:url" content="https://jttes-apps.github.io/practical-shooting/">
+<meta property="og:image" content="https://jttes-apps.github.io/img/practical-shooting/es/06-simulacro.webp">
+<link rel="icon" type="image/png" href="../img/practical-shooting-tests.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "Tiro Práctico Tests",
+  "alternateName": "App Tiro Práctico IPSC: Test del reglamento 2026",
+  "operatingSystem": "Android",
+  "applicationCategory": "EducationalApplication",
+  "inLanguage": [
+    "es",
+    "en"
+  ],
+  "description": "App gratis para estudiar el reglamento IPSC de tiro práctico 2026: más de 1000 preguntas tipo test con su explicación, perfiles de tirador y árbitro, seis disciplinas y simulacros configurables. En español e inglés, sin registro.",
+  "url": "https://jttes-apps.github.io/practical-shooting/",
+  "image": "https://jttes-apps.github.io/img/practical-shooting-tests.png",
+  "offers": {
+    "@type": "Offer",
+    "price": "0",
+    "priceCurrency": "EUR"
+  },
+  "author": {
+    "@type": "Organization",
+    "name": "JTTES Apps",
+    "url": "https://jttes-apps.github.io/"
+  }
+}
+</script>
+<style>
+  :root {
+    --bg: #F6F1E7;
+    --surface: #FFFFFF;
+    --ink: #1B2340;
+    --muted: #5B6178;
+    --line: #E4DCCB;
+    --accent: #B8902F;
+    --navy: #1B2A5C;
+    --green: #3E9A68;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --bg: #11182F;
+      --surface: #19223F;
+      --ink: #F3EDE0;
+      --muted: #A9AFC4;
+      --line: #2A3558;
+      --accent: #E2B95A;
+      --green: #6CC596;
+    }
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 400 16px/1.65 Inter, system-ui, sans-serif;
+  }
+  .wrap { max-width: 980px; margin: 0 auto; padding: 0 20px; }
+  a { color: var(--ink); }
+  .top { padding: 28px 20px 0; font-size: 14px; }
+  .top a { text-decoration: none; color: var(--muted); }
+  .top a:hover { color: var(--ink); }
+
+  .hero {
+    display: grid;
+    grid-template-columns: 120px 1fr;
+    gap: 28px;
+    align-items: center;
+    padding: 40px 20px 36px;
+  }
+  .hero img { width: 120px; height: 120px; border-radius: 26px; }
+  h1 {
+    font-family: Fraunces, Georgia, serif;
+    font-weight: 600;
+    font-size: clamp(32px, 6vw, 50px);
+    line-height: 1.08;
+    margin: 0 0 12px;
+  }
+  .lead { color: var(--muted); font-size: 18px; margin: 0 0 20px; max-width: 36em; }
+  .chips { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 22px; padding: 0; list-style: none; }
+  .chips li {
+    font-size: 13px; font-weight: 500;
+    padding: 4px 12px; border-radius: 999px;
+    border: 1px solid var(--line); background: var(--surface);
+  }
+  .btn {
+    display: inline-flex; align-items: center;
+    padding: 12px 20px; border-radius: 999px;
+    background: var(--navy); color: #F3EDE0;
+    text-decoration: none; font-weight: 500;
+  }
+  .btn:hover { opacity: .88; }
+  @media (prefers-color-scheme: dark) { .btn { background: var(--accent); color: #11182F; } }
+  @media (max-width: 560px) {
+    .hero { grid-template-columns: 1fr; gap: 20px; padding-top: 28px; }
+    .hero img { width: 96px; height: 96px; border-radius: 22px; }
+  }
+
+  .shots {
+    display: flex;
+    gap: 16px;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scroll-padding-inline: 20px;
+    padding: 4px 20px 20px;
+    margin: 0 auto;
+    max-width: 980px;
+    list-style: none;
+  }
+  .shots li { flex: 0 0 auto; scroll-snap-align: start; margin: 0; }
+  .shots img {
+    display: block;
+    width: 200px; height: 400px;
+    border-radius: 18px;
+    border: 1px solid var(--line);
+    background: var(--surface);
+  }
+  .shots figcaption { font-size: 13px; color: var(--muted); margin-top: 8px; text-align: center; }
+
+  section.block { padding: 40px 20px 0; }
+  h2 {
+    font-family: Fraunces, Georgia, serif;
+    font-weight: 600;
+    font-size: 26px;
+    line-height: 1.2;
+    margin: 0 0 16px;
+  }
+  .features {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    padding: 0; margin: 0; list-style: none;
+  }
+  .features li {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px 18px;
+  }
+  .features strong { display: block; font-weight: 500; margin-bottom: 2px; }
+  .features span { color: var(--muted); font-size: 15px; }
+
+  .exam {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 14px;
+    margin: 0 0 16px;
+  }
+  .exam div {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 16px;
+    padding: 16px;
+    text-align: center;
+  }
+  .exam b { display: block; font-family: Fraunces, Georgia, serif; font-size: 34px; line-height: 1.1; color: var(--accent); }
+  .exam span { font-size: 14px; color: var(--muted); }
+  .prose p { margin: 0 0 14px; max-width: 42em; }
+
+  details {
+    border-bottom: 1px solid var(--line);
+    padding: 14px 0;
+    max-width: 46em;
+  }
+  summary { cursor: pointer; font-weight: 500; }
+  details p { color: var(--muted); margin: 10px 0 0; }
+
+  .cta {
+    margin: 48px 20px 0;
+    padding: 28px;
+    border-radius: 20px;
+    background: var(--surface);
+    border: 1px solid var(--line);
+    display: flex; flex-wrap: wrap; gap: 16px 24px;
+    align-items: center; justify-content: space-between;
+  }
+  .cta p { margin: 0; font-family: Fraunces, Georgia, serif; font-size: 22px; font-weight: 600; }
+
+  .legal { padding: 40px 20px 0; color: var(--muted); font-size: 14px; }
+  .legal p { max-width: 50em; margin: 0 0 10px; }
+
+  footer {
+    border-top: 1px solid var(--line);
+    margin-top: 48px;
+    padding: 28px 0 48px;
+    color: var(--muted);
+    font-size: 14px;
+  }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 8px 24px; justify-content: space-between; }
+  .soon {
+    display: inline-flex; align-items: center;
+    padding: 12px 20px; border-radius: 999px;
+    background: var(--accent); color: #11182F;
+    font-weight: 500;
+  }
+  .shots img { height: 444px; }
+  .lang { float: right; }
+  .lang a { color: var(--muted); text-decoration: none; }
+  .lang a:hover { color: var(--ink); }
+</style>
+</head>
+<body>
+  <nav class="wrap top"><a href="../">← JTTES Apps</a><span class="lang"><a href="https://jttes-apps.github.io/practical-shooting/en/" hreflang="en" lang="en">English</a></span></nav>
+
+  <header class="wrap hero">
+    <img src="../img/practical-shooting-tests.png" alt="Icono de la app Tiro Práctico Tests" width="120" height="120">
+    <div>
+      <h1>App Tiro Práctico IPSC: Test del reglamento 2026</h1>
+      <p class="lead">Estudia el <strong>reglamento de tiro práctico IPSC</strong>, edición 2026, con <strong>Tiro Práctico Tests</strong>, la app gratuita y sin registro para el tirador que quiere conocer las normas de su disciplina y para quien se prepara como <strong>árbitro</strong> (Range Officer).</p>
+      <ul class="chips">
+        <li>Más de 1000 preguntas</li>
+        <li>Tirador y árbitro</li>
+        <li>6 disciplinas</li>
+        <li>Gratis</li>
+        <li>Español e inglés</li>
+      </ul>
+      <span class="soon">Muy pronto en Google Play</span>
+    </div>
+  </header>
+
+  <ul class="shots" aria-label="Capturas de la app">
+    <li><figure style="margin:0"><img src="../img/practical-shooting/es/01-inicio.webp" alt="Pantalla de inicio de la app Tiro Práctico Tests" width="200" height="444" loading="lazy"><figcaption>Inicio</figcaption></figure></li>
+    <li><figure style="margin:0"><img src="../img/practical-shooting/es/02-perfil-disciplinas.webp" alt="Elección de disciplinas en el perfil de árbitro" width="200" height="444" loading="lazy"><figcaption>Perfil y disciplinas</figcaption></figure></li>
+    <li><figure style="margin:0"><img src="../img/practical-shooting/es/03-temas.webp" alt="Temas del reglamento IPSC por capítulos" width="200" height="444" loading="lazy"><figcaption>Estudio por temas</figcaption></figure></li>
+    <li><figure style="margin:0"><img src="../img/practical-shooting/es/04-pregunta-imagen.webp" alt="Pregunta tipo test sobre una señal del árbitro con ilustración" width="200" height="444" loading="lazy"><figcaption>Preguntas con imagen</figcaption></figure></li>
+    <li><figure style="margin:0"><img src="../img/practical-shooting/es/05-novedades-2026.webp" alt="Pregunta sobre un cambio del reglamento IPSC 2026 con su aviso" width="200" height="444" loading="lazy"><figcaption>Novedades 2026</figcaption></figure></li>
+    <li><figure style="margin:0"><img src="../img/practical-shooting/es/06-simulacro.webp" alt="Simulacro de examen del reglamento IPSC con cronómetro" width="200" height="444" loading="lazy"><figcaption>Simulacro</figcaption></figure></li>
+    <li><figure style="margin:0"><img src="../img/practical-shooting/es/07-resultado.webp" alt="Resultado de un simulacro aprobado con aciertos por tema" width="200" height="444" loading="lazy"><figcaption>Resultado</figcaption></figure></li>
+    <li><figure style="margin:0"><img src="../img/practical-shooting/es/08-configuracion.webp" alt="Configuración del simulacro: preguntas, tiempo, aprobado y restas" width="200" height="444" loading="lazy"><figcaption>Configura tu examen</figcaption></figure></li>
+    <li><figure style="margin:0"><img src="../img/practical-shooting/es/09-progreso.webp" alt="Progreso por tema e historial de simulacros" width="200" height="444" loading="lazy"><figcaption>Progreso</figcaption></figure></li>
+  </ul>
+
+  <main>
+    <section class="wrap block">
+      <h2>Qué incluye</h2>
+      <ul class="features">
+        <li><strong>Más de 1000 preguntas tipo test</strong><span>Cada una con la regla en que se basa y su explicación.</span></li>
+        <li><strong>Dos perfiles</strong><span>Tirador: tu disciplina, lo que necesitas para competir. Árbitro: todo el reglamento, apéndices e interpretaciones, de una o varias disciplinas a la vez.</span></li>
+        <li><strong>Seis disciplinas</strong><span>Pistola, Pistola .22, Escopeta, Rifle, Mini Rifle y PCC.</span></li>
+        <li><strong>Estudio por temas</strong><span>Corrección al momento: una pregunta queda dominada cuando la aciertas dos veces seguidas.</span></li>
+        <li><strong>Preguntas aleatorias</strong><span>Mezcla preguntas de todos los temas para practicar.</span></li>
+        <li><strong>Simulacro configurable</strong><span>Número de preguntas, tiempo, porcentaje para aprobar y si los fallos restan. Al terminar, la nota, los aciertos por tema y el repaso de cada respuesta.</span></li>
+        <li><strong>Repaso</strong><span>De tus fallos, de las preguntas no dominadas y de las novedades del reglamento 2026, que además llevan un aviso en la propia pregunta.</span></li>
+        <li><strong>Imágenes propias</strong><span>Señales del árbitro, blancos, impactos dudosos, posiciones de inicio y equipo.</span></li>
+        <li><strong>Progreso por tema</strong><span>Preguntas vistas y dominadas, e historial de simulacros.</span></li>
+        <li><strong>En español e inglés</strong><span>Cambia de idioma cuando quieras. En español se usa la terminología de las traducciones de la RFEDETO.</span></li>
+      </ul>
+    </section>
+
+    <section class="wrap block prose">
+      <h2>Para tiradores y árbitros de tiro práctico</h2>
+      <div class="exam">
+        <div><b>1000+</b><span>preguntas</span></div>
+        <div><b>2</b><span>perfiles</span></div>
+        <div><b>6</b><span>disciplinas</span></div>
+      </div>
+      <p>Si compites, el perfil de <strong>tirador</strong> te centra en las normas de tu disciplina: lo que necesitas saber para competir sin sorpresas. Si te preparas como <strong>árbitro</strong>, tienes todo el reglamento IPSC, con sus apéndices e interpretaciones, de una o varias disciplinas a la vez.</p>
+      <p>Las preguntas se basan en los reglamentos oficiales de IPSC, edición de enero de 2026, que se pueden consultar en <a href="https://www.ipsc.org/rules" rel="noopener">ipsc.org/rules</a>. En caso de duda, manda siempre el reglamento oficial.</p>
+    </section>
+
+    <section class="wrap block">
+      <h2>Preguntas frecuentes</h2>
+      <details>
+        <summary>¿Cuándo estará disponible?</summary>
+        <p>Muy pronto, en Google Play para Android.</p>
+      </details>
+      <details>
+        <summary>¿La app es gratis?</summary>
+        <p>Sí. Todas las preguntas están disponibles sin pagar nada. La app se financia con anuncios.</p>
+      </details>
+      <details>
+        <summary>¿Necesito crear una cuenta?</summary>
+        <p>No. No hay registro ni cuentas. Tu progreso se guarda solo en tu móvil.</p>
+      </details>
+      <details>
+        <summary>¿Sirve para preparar el examen de árbitro?</summary>
+        <p>Sí. El perfil de árbitro incluye todo el reglamento, con apéndices e interpretaciones, y puedes estudiar una o varias disciplinas a la vez.</p>
+      </details>
+      <details>
+        <summary>¿Qué disciplinas incluye?</summary>
+        <p>Pistola, Pistola .22, Escopeta, Rifle, Mini Rifle y PCC.</p>
+      </details>
+      <details>
+        <summary>¿Está en inglés?</summary>
+        <p>Sí. La app está en español e inglés y puedes cambiar de idioma cuando quieras.</p>
+      </details>
+      <details>
+        <summary>¿Está disponible para iPhone?</summary>
+        <p>Por ahora solo se publicará para Android, en Google Play.</p>
+      </details>
+    </section>
+
+    <section class="wrap legal">
+      <p><strong>Aviso importante.</strong> Esta aplicación es independiente y no está afiliada, patrocinada ni respaldada por IPSC (International Practical Shooting Confederation), por la Real Federación Española de Tiro Olímpico, por ninguna otra federación deportiva ni por ningún organismo oficial. IPSC es una marca registrada de la International Practical Shooting Confederation y se cita solo para identificar el reglamento al que se refieren las preguntas. Las preguntas y explicaciones son de redacción propia, basadas en los reglamentos oficiales de IPSC (edición de enero de 2026) con la terminología de las traducciones de la RFEDETO, y su objetivo es solo ayudarte a estudiar.</p>
+      <p>La app es gratuita gracias a anuncios de Google AdMob. Donde la ley lo exige, te pedirá consentimiento, y puedes cambiar tu decisión en «Privacidad y anuncios», en la pantalla de inicio. <a href="https://sites.google.com/view/practical-shooting-privacy#h.qr3xlhqegewq">Política de privacidad</a>.</p>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <span>© 2026 <a href="../">JTTES Apps</a></span>
+      <a href="mailto:jttes.apps@gmail.com">jttes.apps@gmail.com</a>
+    </div>
+  </footer>
+</body>
+</html>
